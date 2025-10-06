@@ -1,0 +1,380 @@
+.login-page {
+  /* Mimics the blurred, teal/blue background */
+  background: linear-gradient(135deg, #dbe6e044 0%, #0b800066 100%); 
+  /* filter: blur(5px); Creates the overall background blur effect */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* The blur filter on the parent will blur everything, 
+     so for a *real* app, the card would be a sibling of the background element.
+     For simplicity in this single component, we'll style the card to look un-blurred. */
+}
+
+/* --- Login Card Container --- */
+.login-container {
+  background: #eef0ef; /* Darker teal/blue for the card */
+  color: rgb(17, 17, 17);
+  padding: 80px 30px 40px; /* Extra padding on top for the avatar */
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: 350px;
+  max-width: 90%;
+  text-align: center;
+  position: relative;
+  /* To visually 'unblur' the card if filter was on parent */
+  backdrop-filter: blur(10px); 
+  -webkit-backdrop-filter: blur(10px); 
+}
+
+/* --- Avatar/Icon --- */
+.avatar-circle {
+  background: #195733; /* Slightly darker circle background */
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: -40px; /* Half of height to sit on the top edge */
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid white; /* Optional: adds a thin border around the circle */
+}
+
+.user-icon {
+  font-size: 40px;
+  color: white; /* White line icon */
+}
+
+/* --- Form Styles --- */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Input Groups (Icon + Input) */
+.input-group {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgb(22, 21, 21); /* The line under the input */
+  padding-bottom: 5px;
+}
+
+.input-group .icon {
+  font-size: 18px;
+  margin-right: 10px;
+  color: #040f13; /* Light gray for the icon */
+}
+
+.input-group input {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  color: rgb(0, 0, 0);
+  padding: 5px 0;
+  font-size: 16px;
+  outline: none;
+}
+
+.input-group input::placeholder {
+  color: #111213; /* Placeholder text color */
+}
+
+/* --- Options Row (Remember Me / Forgot Password) --- */
+.options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-top: -10px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-me input[type="checkbox"] {
+  margin-right: 5px;
+  /* Simple styling to match the image's light checkmark */
+  accent-color: rgb(14, 13, 13); 
+}
+
+.forgot-password {
+  color: #0d0d0e; /* Light gray text */
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* --- Login Button --- */
+.login-button {
+  background: #195728; /* Darker blue/teal for the button */
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 20px;
+}
+
+.login-button:hover {
+  background: #1f7234;
+}
+/* .navbar {
+  position: "";
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: "";
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent; /* Transparent over hero image */
+  
+  /* z-index: 1000; */
+
+
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: yellowgreen;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #f1c40f;
+} */
+
+.get-started {
+  padding: "82%";
+  border: none;
+  background: orange;
+  color: white;
+  border-radius: "";
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.get-started:hover {
+  background: #e69500;
+}
+
+/* Hamburger menu */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.nav-toggle span {
+  width: 0px;
+  height: 30px;
+  background: white;
+  border-radius: 2px;
+}
+
+/* Mobile view */
+@media (max-width: 7px) {
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: 100%;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.9);
+    width: 200px;
+    padding: 20px;
+    transition: right 0.3s ease;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: "";
+  background: "white";
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.logo {
+  color: #27c75c;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #27c75c;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.hero-text h1 {
+  font-size: 65px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.explore-btn {
+  background-color: #27c75c !important;
+  padding: 12px 35px;
+  font-size: 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.explore-btn:hover {
+  background-color: #1b8f44 !important;
+}
+
+/* About */
+.about {
+  padding: 80px 20px;
+  text-align: center;
+  background: #f9f9f9;
+}
+
+.about h2 {
+  font-size: 35px;
+  margin-bottom: 15px;
+  color: #27c75c;
+}
+
+.about p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 18px;
+  color: #444;
+}
+
+/* Footer */
+.footer {
+  background: #111;
+  color: #ddd;
+  padding: 40px 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer h3 {
+  color: #27c75c;
+  margin-bottom: 10px;
+}
+
+.footer p {
+  font-size: 15px;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 14px;
+  border-top: 1px solid #333;
+  padding-top: 10px;
+}
+
+
+
+.signup-link {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+  color: #555;
+}
+
+.highlight-link {
+  color: #27c75c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.highlight-link:hover {
+  text-decoration: underline;
+}
+.nav-img{
+  height: 5px;
+  width: 50px;
+}

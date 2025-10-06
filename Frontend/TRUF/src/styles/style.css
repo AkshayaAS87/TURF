@@ -1,0 +1,35 @@
+.hero {
+  position: relative;
+  text-align: center;
+  color: rgb(17, 17, 17);
+}
+
+.hero-text {
+  position: absolute;
+   top: 15%;
+  left: 5%; 
+   /* transform: translate(-50%, -50%); */
+  /* background: rgba(0, 0, 0, 0.4); */
+  padding: 20px;
+  border-radius: 10px;
+  /* marginTop:15% ,fontSize:'60px', marginLeft:'15px */
+}
+.hero img {
+  width: 100%;
+  height: auto;
+  max-height: 620px; /* Adjust as needed */
+  object-fit: cover;
+  
+  
+  
+}
+.text {
+  position: absolute;
+   top:1%;
+ 
+   /* transform: translate(-50%, -50%); */
+   background: rgba(241, 243, 241, 0.8); 
+   
+  
+  
+}
